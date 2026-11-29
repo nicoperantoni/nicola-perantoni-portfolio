@@ -16,9 +16,8 @@ export function photo(name: string): ImageMetadata {
 // Sequenza della scala in Home: gare (DSC/PRN) alternate a shooting e
 // dettagli (PH, studio).
 export const HOME_PHOTOS = [
-  'DSC08227', 'PRN04059', '260304-PH-Divise_PHCC-34', 'DSC00026', 'ph-x-cervelo-4',
-  'PRN04158', 'DSC02021', 'DSC00553', '260304-PH-Divise_PHCC-35', 'PRN04242',
-  'DSC08237', 'DSC00422', 'ph-training-camp-3', 'PRN04091', 'PRN09662',
+  'DSC08227', 'PRN04059', 'DSC00026', 'ph-x-cervelo-4', 'PRN04158', 'DSC02021',
+  'DSC00553', '260304-PH-Divise_PHCC-35', 'PRN04242', 'DSC08237', 'PRN04091', 'PRN09662',
 ];
 
 // Larghezze generate e larghezza a schermo delle foto della scala. Le foto
