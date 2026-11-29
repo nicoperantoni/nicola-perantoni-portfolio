@@ -13,15 +13,21 @@ export function photo(name: string): ImageMetadata {
   return img;
 }
 
-// Sequenza della scala in Home: gare (DSC/PRN) alternate a shooting e
-// dettagli (PH, studio).
+// Sequenza della scala in Home: ritratti e primi piani alternati a scene
+// di gara, mosso e panoramiche. Sorgenti WebP a 3000 px sul lato lungo,
+// convertite dagli originali (sRGB, senza metadati).
 export const HOME_PHOTOS = [
-  'DSC08227', 'PRN04059', 'DSC00026', 'ph-x-cervelo-4', 'PRN04158', 'DSC02021',
-  'DSC00553', '260304-PH-Divise_PHCC-35', 'PRN04242', 'DSC08237', 'PRN04091', 'PRN09662',
+  'DSC02021', 'PRN08515', 'DSC02316', 'PRN01229', 'DSC02812', 'PRN08173', 'DSC01953',
+  'DSC02613', 'veneto-classic-mcnulty-4', 'DSC02547', 'giro-emilia-kate-courtney-3', 'PRN08339', 'PRN09662',
 ];
 
-// Larghezze generate e larghezza a schermo delle foto della scala. Le foto
-// sono disegnate alla grandezza più grande che raggiungono (ben oltre la
-// metà dello schermo a destra) e ridimensionate: servono sorgenti larghe.
-export const SCALE_WIDTHS = [540, 720, 960, 1280, 1600];
-export const SCALE_SIZES = '(max-width: 700px) 120vw, 70vw';
+// Larghezze generate e larghezza a schermo delle foto della scala: la più
+// grande che si vede da ferma (con il margine della parallasse) è circa il
+// 46% della pagina in orizzontale e tutta la larghezza nella colonna
+// verticale. Il browser sceglie la versione giusta per lo schermo, Retina
+// compreso.
+export const SCALE_WIDTHS = [640, 960, 1280, 1440, 1920];
+export const SCALE_SIZES = '(orientation: portrait) 100vw, 46vw';
+// Qualità di compressione delle versioni generate (AVIF e WebP): più alta
+// di quella di serie, per foto nitide sugli schermi grandi.
+export const SCALE_QUALITY = 70;

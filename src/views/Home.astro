@@ -7,7 +7,7 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { useTranslations } from '../i18n/utils';
 import type { Locale } from '../i18n/ui';
-import { HOME_PHOTOS, SCALE_WIDTHS, SCALE_SIZES, photo } from '../data/photos';
+import { HOME_PHOTOS, SCALE_WIDTHS, SCALE_SIZES, SCALE_QUALITY, photo } from '../data/photos';
 
 interface Props {
   lang: Locale;
@@ -30,6 +30,7 @@ const [word1, word2] = t.site.name.split(' ');
             alt={h.photoAlt(i + 1, n)}
             widths={SCALE_WIDTHS}
             sizes={SCALE_SIZES}
+            quality={SCALE_QUALITY}
             formats={['avif']}
             fallbackFormat="webp"
             loading="eager"
