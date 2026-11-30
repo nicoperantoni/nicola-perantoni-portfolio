@@ -1,5 +1,3 @@
-// Genera favicon.ico e apple-touch-icon.png da public/favicon.svg.
-// Uso: node scripts/generate-icons.mjs (richiede sharp + png-to-ico, devDependencies)
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';

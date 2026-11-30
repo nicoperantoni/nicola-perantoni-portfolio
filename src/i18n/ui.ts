@@ -1,9 +1,3 @@
-/**
- * Dizionario di tutti i testi del sito, per lingua, e percorsi delle pagine.
- * Unica fonte di verità per le stringhe visibili: componenti e SEO leggono
- * da qui via `useTranslations(lang)` (vedi utils.ts).
- */
-
 export const locales = ['it', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'it';
@@ -11,7 +5,6 @@ export const defaultLocale: Locale = 'it';
 export const pages = ['home', 'services', 'manifesto', 'contact'] as const;
 export type Page = (typeof pages)[number];
 
-/** Percorso di ogni pagina in ciascuna lingua (italiano senza prefisso). */
 export const routes: Record<Page, Record<Locale, string>> = {
   home: { it: '/', en: '/en/' },
   services: { it: '/servizi/', en: '/en/services/' },
@@ -67,7 +60,6 @@ export const ui = {
       location: 'Sede',
       locationValue: 'Italia — Disponibile ovunque',
       portfolio: 'Portfolio',
-      // Gruppi dei recapiti nel menu.
       groupWhere: 'Dove',
       groupContact: 'Contatti',
       groupFollow: 'Seguici su',

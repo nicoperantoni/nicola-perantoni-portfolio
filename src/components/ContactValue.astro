@@ -1,7 +1,4 @@
 ---
-// Valore di un recapito. Email e WhatsApp sono vuoti nell'HTML e ricomposti
-// lato client (lib/contacts.ts), così non sono leggibili dai raccoglitori
-// di indirizzi.
 import type { Locale } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 
@@ -12,7 +9,6 @@ interface Props {
 
 const { kind, lang } = Astro.props;
 const t = useTranslations(lang).contacts;
-// Freccia come carattere di testo (U+FE0E): senza, iPhone la mostra come emoji.
 const ARROW = '↗\uFE0E';
 ---
 

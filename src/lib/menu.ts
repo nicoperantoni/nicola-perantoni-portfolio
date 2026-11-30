@@ -1,17 +1,7 @@
-// Tasto "Menu" in alto a sinistra: apre un menu a tutto schermo con le
-// voci (link alle altre pagine); il tasto resta visibile e diventa "Chiudi".
-// Scegliendo una voce: la voce scorre al centro sulla sua riga, le altre
-// escono a sinistra, i recapiti a destra; poi si apre la pagina, dove la
-// parola sale al posto del titolo (lib/transition.ts).
 import { gsap } from 'gsap';
 import { reduced } from './env';
 import { TRANSITION_KEY } from './transition';
 
-/**
- * Il tasto Menu compare dopo il titolo: scende dall'alto. Fino ad allora è
- * nascosto (classe "menu-pending" messa in <head> da BaseLayout), così
- * all'apertura della pagina non distrae.
- */
 export function showMenuButton() {
   const html = document.documentElement;
   if (!html.classList.contains('menu-pending')) return;
@@ -33,11 +23,6 @@ export function initMenu() {
   let leaving = false;
   let tl: gsap.core.Timeline | null = null;
 
-  // A menu aperto la pagina sotto non scorre: blocco dello scroll, con lo
-  // spazio della barra di scorrimento compensato (niente salto laterale). Il
-  // tasto, che fa parte della testata, viene fissato al suo posto in alto a
-  // sinistra (dove sta a pagina non scorsa), così "Chiudi" è sempre visibile
-  // anche se la pagina era scorsa in giù.
   const html = document.documentElement;
   const topbar = btn.parentElement!;
   const lockPage = () => {
@@ -68,10 +53,8 @@ export function initMenu() {
       prefetch();
       tl = gsap
         .timeline()
-        // Le due linee dell'icona si incrociano in una X.
         .to(lineA, { y: 5, rotate: 45, duration: 0.35 * d, ease: 'power3.inOut' }, 0)
         .to(lineB, { y: -5, rotate: -45, duration: 0.35 * d, ease: 'power3.inOut' }, 0)
-        // Il fondo scende dall'alto, poi le voci salgono una dopo l'altra.
         .fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.7 * d, ease: 'expo.inOut' }, 0)
         .fromTo(items, { yPercent: 105 }, { yPercent: 0, duration: 0.8 * d, ease: 'expo.out', stagger: 0.06 * d }, 0.35 * d)
         .fromTo(aside, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 * d }, 0.6 * d);
@@ -87,24 +70,17 @@ export function initMenu() {
     }
   };
 
-  // Uscita verso un'altra pagina.
   const leave = (link: HTMLAnchorElement) => {
     leaving = true;
     tl?.kill();
-    // Altezza (centro della riga) da cui la parola ripartirà nella pagina
-    // nuova: la voce resta alla sua altezza e da lì sale direttamente al titolo.
     const box = link.getBoundingClientRect();
     const y = box.top + box.height / 2;
     try {
       sessionStorage.setItem(TRANSITION_KEY, JSON.stringify({ label: link.textContent?.trim() ?? '', y, ts: Date.now() }));
-    } catch { /* senza sessione la pagina si apre senza transizione */ }
+    } catch {}
     const go = () => { window.location.href = link.href; };
     if (reduced) { go(); return; }
 
-    // La voce scorre in orizzontale fino al centro, sulla sua riga, mentre
-    // le altre escono a sinistra e i recapiti a destra: non passa mai sopra
-    // alle altre voci. Poi si apre la pagina nuova (già scaricata, vedi
-    // prefetch), dove la parola sale dritta al posto del titolo.
     const range = document.createRange();
     range.selectNodeContents(link);
     const word = range.getBoundingClientRect();
@@ -120,8 +96,6 @@ export function initMenu() {
       .to(link, { x: dx, color: getComputedStyle(document.body).color, duration: 0.46, ease: 'power3.inOut' }, 0);
   };
 
-  // Aprendo il menu si scaricano in anticipo le altre pagine, così dopo il
-  // clic la pagina nuova si apre senza attese.
   let prefetched = false;
   const prefetch = () => {
     if (prefetched) return;
@@ -137,7 +111,6 @@ export function initMenu() {
 
   btn.addEventListener('click', () => setOpen(!open));
   items.forEach((a) => a.addEventListener('click', (ev) => {
-    // Lasciamo al browser i clic con tasti modificatori (nuova scheda ecc.).
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
     ev.preventDefault();
     if (leaving) return;
@@ -148,8 +121,6 @@ export function initMenu() {
     if (ev.key === 'Escape' && open) setOpen(false);
   });
 
-  // Tornando indietro col browser la pagina può riapparire com'era a metà
-  // uscita (cache del browser): si rimette il menu chiuso e in ordine.
   window.addEventListener('pageshow', (ev) => {
     if (!ev.persisted || !leaving) return;
     leaving = false;

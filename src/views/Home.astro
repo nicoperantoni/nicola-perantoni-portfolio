@@ -1,8 +1,4 @@
 ---
-// Home, condivisa tra "/" e "/en/": titolo a tutta larghezza e scala di foto
-// (lib/scale.ts). Al primo ingresso nella sessione parte il loader
-// (lib/intro.ts); arrivando dal menu la pagina sale insieme al titolo
-// (lib/transition.ts); altrimenti compare subito.
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { useTranslations } from '../i18n/utils';
@@ -21,7 +17,6 @@ const [word1, word2] = t.site.name.split(' ');
 ---
 
 <BaseLayout lang={lang} page="home" bodyClass="page-home">
-  <!-- Frase sotto al titolo, a sinistra, nello spazio libero sopra le foto. -->
   <div class="home-claim" slot="head">{h.claim.map((p) => <p>{p}</p>)}</div>
 
   <main class="scale" id="scale" aria-label={h.stageAria}>
@@ -54,7 +49,6 @@ const [word1, word2] = t.site.name.split(' ');
     </button>
   </nav>
 
-  <!-- Loader del primo ingresso (lib/intro.ts): visibile solo con html.is-intro. -->
   <div class="intro" id="intro" aria-hidden="true" slot="after">
     <div class="intro-title">
       <div class="intro-word" id="intro-start">{[...word1].map((c) => <span class="intro-letter">{c}</span>)}</div>
@@ -81,8 +75,6 @@ const [word1, word2] = t.site.name.split(' ');
   initMenu();
   fillContacts();
 
-  // A font caricato: titolo a tutta larghezza misurato sulla parola; la scala
-  // si rimisura insieme.
   const place = () => { scale.measure(); scale.render(); };
   place();
   const fonts = fontsFor([headline, document.querySelector('.intro-letter') ?? headline]).then(() => {
@@ -90,8 +82,6 @@ const [word1, word2] = t.site.name.split(' ');
     place();
   });
 
-  // Ingresso nella pagina; alla fine, sotto il titolo già comparso, scende il
-  // tasto Menu.
   const entered = isIntro()
     ? runIntro(scale, fonts)
     : isArriving()

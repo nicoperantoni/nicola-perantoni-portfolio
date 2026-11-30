@@ -1,6 +1,3 @@
-// Genera public/og-image.jpg (1200x630) per le preview social — le foto
-// sorgente sono in WebP, qui serve un JPG orizzontale dedicato.
-// Uso: node scripts/generate-og-image.mjs
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import sharp from 'sharp';

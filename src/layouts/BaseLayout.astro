@@ -1,6 +1,4 @@
 ---
-// <head> con meta SEO per pagina e lingua, testata (tasto Menu, lingua,
-// titolo) e menu a tutto schermo condivisi da tutte le pagine.
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
 import { Font } from 'astro:assets';
@@ -12,7 +10,6 @@ import { locales, type Locale, type Page } from '../i18n/ui';
 interface Props {
   lang: Locale;
   page: Page;
-  /** Classe del <body> ("page-home" o "page-sub"). */
   bodyClass?: string;
 }
 
@@ -52,9 +49,6 @@ const jsonLd = {
     <meta name="description" content={seo.description} />
     <meta name="author" content="Nicola Perantoni" />
     <meta name="theme-color" content="#f4f4f4" />
-    <!-- Riserva dei diritti di estrazione di testi e dati (TDM, direttiva UE
-         2019/790, art. 4), anche per addestrare modelli di AI: vale per tutto
-         il sito, dichiarata anche in /.well-known/tdmrep.json. -->
     <meta name="tdm-reservation" content="1" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
@@ -81,19 +75,12 @@ const jsonLd = {
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Font serviti dal sito: Space Grotesk (titoli) e Archivo (testo). -->
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-text" preload={[{ weight: 400 }, { weight: 500 }]} />
 
-    <!-- Ingresso nella pagina, deciso prima che compaia (il tasto Menu
-         resta nascosto finché non è comparso il titolo):
-         - is-arriving: aperta da una voce del menu (lib/transition.ts);
-         - is-intro: primo ingresso in Home nella sessione (lib/intro.ts);
-         - nessuna classe: la pagina compare subito. -->
     <script is:inline define:vars={{ isHome }}>
       (function () {
         var c = document.documentElement.classList;
-        // Il tasto Menu compare solo dopo il titolo (lib/menu.ts).
         c.add('menu-pending');
         try {
           var t = JSON.parse(sessionStorage.getItem('sd-transition') || 'null');
@@ -102,9 +89,6 @@ const jsonLd = {
             c.add('is-arriving');
             window.__sdLabel = String(t.label || '');
             if (typeof t.y === 'number') window.__sdY = t.y;
-            // Niente scorrimento finché la parola non è arrivata al titolo,
-            // altrimenti la pagina si vede prima della fine. Lo sblocca
-            // lib/transition.ts con window.__sdUnlock().
             var stop = function (e) { e.preventDefault(); };
             var KEYS = { ' ': 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ArrowUp: 1, ArrowDown: 1 };
             var key = function (e) { if (KEYS[e.key]) e.preventDefault(); };
@@ -130,13 +114,11 @@ const jsonLd = {
     </script>
   </head>
   <body class={bodyClass} data-page={page}>
-    <!-- Arrivo dal menu: la parola scelta, sopra un fondo che si dissolve. -->
     <div class="arrival" id="arrival" aria-hidden="true">
       <div class="arrival-bg" id="arrival-bg"></div>
       <p class="arrival-word" id="arrival-word"></p>
     </div>
     <script is:inline>
-      // La parola riparte dalla voce scelta, all'altezza a cui era nel menu.
       if (window.__sdLabel) {
         var w = document.getElementById('arrival-word');
         w.textContent = window.__sdLabel;
@@ -145,16 +127,11 @@ const jsonLd = {
     </script>
     <header class="site-head">
       <TopBar lang={lang} />
-      <!-- In Home il titolo è diviso in lettere: entra lettera per lettera
-           alla fine del loader. -->
-      <!-- Contenitore del solo titolo: la sua larghezza misura il titolo a
-           tutta larghezza (unità cqi, lib/fit.ts). -->
       <div class="headline-box">
         <h1 class="headline" id="headline" aria-label={isHome ? headline : undefined}>
           {isHome ? [...headline].map((c) => <span class="hl" aria-hidden="true">{c === ' ' ? '\u00a0' : c}</span>) : headline}
         </h1>
       </div>
-      <!-- Contenuto in più sotto al titolo (in Home: la frase dello studio). -->
       <slot name="head" />
     </header>
     <slot />

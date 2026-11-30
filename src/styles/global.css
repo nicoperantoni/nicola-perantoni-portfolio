@@ -1,18 +1,10 @@
-/* Stili di tutto il sito: design token, testata, menu, Home (scala di foto
-   e loader), passaggio tra le pagine e pagine interne. */
-
-/* ---------- token e base ---------- */
 :root {
   --ink: #111112;
   --mute: #8a8a8a;
-  /* Grigio chiarissimo: le foto con il fondo bianco si staccano dalla pagina. */
   --bg: #f4f4f4;
   --pad: 14px;
-  /* Spazio verticale sotto il titolo, ripetuto sotto le foto. */
   --pad-v: clamp(16px, 2.6vh, 32px);
   --gap: clamp(32px, 3.4vw, 56px);
-  /* Space Grotesk per i titoli, Archivo per il testo (font serviti dal sito,
-     definiti in astro.config.mjs). */
   --display: var(--font-display);
 }
 * { box-sizing: border-box; }
@@ -22,18 +14,10 @@ a.u { text-decoration: underline; text-underline-offset: 2px; }
 a.u:hover { text-decoration-thickness: 2px; }
 p { margin: 0; }
 
-/* Titoli in Space Grotesk con la crenatura del font, legature standard e
-   alternative stilistiche (come in Illustrator). */
 .headline, .arrival-word, .intro-title, .menu-list a { font-family: var(--display); font-weight: 600; font-variant-ligatures: common-ligatures; font-feature-settings: "salt" 1; }
 
-/* ---------- testata ---------- */
 .site-head { padding: var(--pad) var(--pad) var(--pad-v); text-align: center; }
-/* Il contenitore è il solo titolo, non tutta la testata: Safari fa di ogni
-   contenitore un livello a sé, e il tasto Menu deve restarne fuori (sopra al
-   menu aperto). */
 .headline-box { container-type: inline-size; }
-/* Riga sopra al titolo con il tasto Menu, che resta sopra al menu aperto e
-   alle foto della Home (z-index) e diventa "Chiudi". */
 .topbar { display: flex; align-items: center; margin-bottom: 8px; }
 .menu-btn { position: relative; z-index: 60; display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 4px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 18px; font-weight: 500; line-height: 1; cursor: pointer; }
 .menu-icon { position: relative; width: 22px; height: 12px; }
@@ -41,23 +25,13 @@ p { margin: 0; }
 .menu-icon i:first-child { top: 0; }
 .menu-icon i:last-child { bottom: 0; }
 .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
-/* Nascosto finché non è comparso il titolo; poi scende dall'alto (lib/menu.ts). */
 .menu-pending .menu-btn { visibility: hidden; }
-/* Titolo a tutta larghezza: valore di partenza; a font caricato lo script lo
-   misura sulla parola (lib/fit.ts), così non esce dai bordi con nessun font. */
 .headline { margin: 0; white-space: nowrap; font-size: 10.9cqi; line-height: 0.98; }
 
-/* ---------- menu a tutto schermo ---------- */
-/* Voci grandi in basso a sinistra; in basso a destra recapiti su una colonna
-   e, sotto, copyright e P.IVA su due righe. */
-/* Griglia a due colonne con una sola riga, alta quanto le voci e appoggiata
-   in fondo: la colonna dei recapiti si allunga fino all'altezza di "Home" e
-   distribuisce i gruppi in quello spazio. */
 .menu { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: end; align-items: stretch; gap: 24px; padding: var(--pad) var(--pad) var(--pad-v); background: var(--bg); container-type: inline-size; }
 .menu[hidden] { display: none; }
 .menu .menu-list { align-self: end; }
 .menu-aside { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(20px, 3vh, 32px); min-width: min(26vw, 380px); margin-right: clamp(24px, 9vw, 180px); }
-/* Gruppi: etichetta piccola in grigio, valori grandi sotto. */
 .menu-contacts { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: clamp(16px, 3vh, 40px); margin: 0; }
 .menu-contacts dt { margin-bottom: 6px; color: var(--mute); font-size: clamp(13px, 1vw, 15px); }
 .menu-contacts dd { margin: 0; font-size: clamp(20px, 1.9vw, 32px); font-weight: 500; line-height: 1.18; letter-spacing: -0.015em; }
@@ -67,101 +41,66 @@ p { margin: 0; }
 .menu-list a { display: block; color: var(--ink); font-size: clamp(56px, min(12cqi, 15vh), 190px); line-height: 1.04; transition: color 0.25s; }
 .menu-list:hover a:not(:hover), .menu-list:has(:focus-visible) a:not(:focus-visible) { color: var(--mute); }
 .menu-list a:focus-visible { outline: none; }
-/* Pagina corrente: in grigio, come "sei qui". */
 .menu-list a[aria-current="page"] { color: var(--mute); cursor: default; }
-/* Menu aperto: la pagina sotto non scorre (lib/menu.ts); il padding prende il
-   posto della barra di scorrimento, così il contenuto non si sposta. */
 html.scroll-locked { overflow: hidden; padding-right: var(--scrollbar, 0px); }
 html.scroll-locked .menu { overscroll-behavior: contain; }
 
-/* ---------- Home: scala di foto (lib/scale.ts) ---------- */
 .page-home { height: 100dvh; overflow: hidden; }
-/* Il titolo sta sopra le foto, che gli scorrono sotto, e lascia passare i
-   comandi (trascinamento, rotella, click sulle foto). Il livello va al
-   contenitore del titolo, non alla testata: il tasto Menu deve restare sopra
-   al menu aperto. */
 .page-home .headline-box { position: relative; z-index: 4; pointer-events: none; }
-/* Il titolo entra lettera per lettera (padding compensato: spazio per le
-   lettere più alte della riga). */
 .page-home .headline { overflow: hidden; padding-block: 0.06em; margin-block: -0.06em; }
-/* Frase sotto al titolo, allineata a sinistra nello spazio libero sopra le
-   foto; se ci arriva un po' sopra, resta sopra di loro come il titolo. */
 .home-claim { position: relative; z-index: 4; max-width: min(24em, 34vw); margin-top: clamp(16px, 2.4vh, 32px); font-size: clamp(16px, 1.45vw, 26px); font-weight: 500; line-height: 1.22; letter-spacing: -0.01em; text-align: left; text-wrap: pretty; pointer-events: none; }
 .home-claim p + p { margin-top: 0.6em; }
 .hl { display: inline-block; white-space: pre; }
-/* Le foto occupano tutta la pagina e passano sotto al titolo. Sono disegnate
-   alla grandezza più grande che raggiungono (restano nitide) e ridimensionate
-   con scale(), con l'origine in basso a sinistra. */
 .scale { position: fixed; inset: 0; z-index: 3; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .scale.dragging { cursor: grabbing; }
 .scale-item { position: absolute; left: 0; top: 0; margin: 0; overflow: hidden; transform-origin: 0 100%; will-change: transform; cursor: pointer; }
 .scale-item picture { display: contents; }
-/* Foto più larga della cornice del 24%: spazio per la parallasse. */
 .scale-item img, .intro-wrap img, .intro-fly img { position: absolute; inset: 0 -12%; width: 124%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 .scale-item img { will-change: transform; transition: filter 0.45s ease; }
-/* Col mouse sopra una foto, solo quella resta a colori. */
 @media (hover: hover) and (pointer: fine) {
   .scale:has(.scale-item:hover) .scale-item:not(:hover) img { filter: grayscale(1); }
 }
-/* Frecce: due cerchi scuri affiancati, in basso al centro. */
 .scale-arrows { position: fixed; left: 50%; bottom: calc(var(--pad-v) + 14px); z-index: 5; display: flex; gap: 6px; transform: translateX(-50%); }
 .scale-arrow { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: rgba(17, 17, 18, 0.55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform 0.25s ease, background-color 0.25s ease; }
 .scale-arrow:hover { transform: scale(1.08); background: rgba(17, 17, 18, 0.75); }
 .scale-arrow:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .scale-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* Scala verticale (telefono dritto): le frecce puntano in alto e in basso. */
 .scale[data-axis="y"] ~ .scale-arrows svg { transform: rotate(90deg); }
 
-/* ---------- Home: loader del primo ingresso (lib/intro.ts, da Osmo) ---------- */
 .intro { position: fixed; inset: 0; z-index: 10; display: none; justify-content: center; align-items: center; overflow: hidden; pointer-events: none; }
 .is-intro .intro { display: flex; }
 .intro-title { display: flex; justify-content: center; white-space: nowrap; font-size: min(7.6vw, 150px); line-height: 0.82; }
-/* Le parole tagliano le lettere che salgono (padding compensato). */
 .intro-word { display: flex; overflow: hidden; padding-block: 0.1em; margin-block: -0.1em; }
 .intro-letter { display: block; position: relative; }
-/* Il rettangolo: chiuso lascia lo spazio di una battuta, aperto è largo 1em;
-   la foto si allarga dal centro. */
 .intro-box { position: relative; display: flex; justify-content: center; align-items: center; width: 0; margin-inline: 0.13em; }
 .intro-box-inner { position: relative; display: flex; justify-content: center; align-items: center; min-width: 1em; height: 0.95em; }
 .intro-grow { position: absolute; display: flex; justify-content: center; align-items: center; width: 0%; height: 100%; overflow: hidden; }
 .intro-wrap { position: absolute; width: 1em; height: 100%; }
 .intro-fly { position: fixed; z-index: 11; overflow: hidden; pointer-events: none; }
-/* Durante il loader: titolo, frecce e foto della scala nascosti. */
 .is-intro .headline { visibility: hidden; }
 .is-intro .home-claim { opacity: 0; }
 .is-intro .scale-arrows { opacity: 0; pointer-events: none; }
 .is-intro .scale-item img { clip-path: inset(100% 0% 0% 0%); }
 
-/* ---------- passaggio tra le pagine dal menu (lib/transition.ts) ---------- */
-/* La parola scelta, centrata in orizzontale, all'altezza e alla grandezza
-   che aveva nel menu, sopra un fondo che si dissolve. */
 .arrival { position: fixed; inset: 0; z-index: 100; display: none; padding: 0 var(--pad); pointer-events: none; container-type: inline-size; }
 .is-arriving .arrival { display: block; }
 .arrival-bg { position: absolute; inset: 0; background: var(--bg); }
 .arrival-word { position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap; font-size: clamp(56px, min(12cqi, 15vh), 190px); line-height: 1.04; transform: translate(-50%, -50%); }
 .is-arriving .site-head, .is-arriving .scale, .is-arriving .scale-arrows, .is-arriving .sub-body { visibility: hidden; }
 
-/* ---------- pagine interne (Servizi, Manifesto, Contatti) ---------- */
-/* Titolo nascosto finché il font è pronto e la grandezza è calcolata. */
 .page-sub:not(.is-ready) .headline { visibility: hidden; }
 .sub-body { padding: 0 var(--pad) clamp(80px, 14vh, 160px); }
 .rows { margin: 0; padding: 0; list-style: none; }
-/* Ogni riga: etichetta o numero a sinistra, testo grande a destra, riga sopra
-   che si allunga quando il punto entra nello schermo (--line da 0 a 1). */
 .rows > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gap); padding: clamp(18px, 2.4vh, 28px) 0 clamp(48px, 9vh, 110px); }
 .rows > li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); transform: scaleX(var(--line, 1)); transform-origin: left; }
 .rows .num { font-size: clamp(15px, 1.25vw, 19px); font-weight: 500; color: var(--mute); }
 .rows p { font-size: clamp(28px, 3.6vw, 60px); font-weight: 600; line-height: 1.04; letter-spacing: -0.03em; text-wrap: pretty; overflow-wrap: anywhere; }
 
-/* Contatti in due colonne: invito a sinistra, recapiti a destra. Nelle
-   colonne l'etichetta va sopra al valore e i recapiti sono più piccoli. */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
 .split .rows > li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .rows-info > li { padding-bottom: clamp(28px, 4vh, 48px); }
 .rows-info p { font-size: clamp(24px, 2.4vw, 40px); }
 
-/* Servizi: nome grande, descrizione piccola in grigio. Col mouse, passando su
-   un servizio gli altri si attenuano. */
 .svc-list > li { padding-bottom: clamp(28px, 5vh, 56px); }
 .rows .svc-desc { margin-top: 10px; font-size: clamp(15px, 1.25vw, 19px); font-weight: 400; line-height: 1.34; letter-spacing: 0; color: var(--mute); }
 .svc-list .svc > div > p:first-child { transition: color 0.3s; }
@@ -169,15 +108,10 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
   .svc-list:hover .svc:not(:hover) > div > p:first-child { color: var(--mute); }
 }
 
-/* ---------- telefono ---------- */
 @media (max-width: 900px) {
   .rows > li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .split { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
-/* Telefono in verticale: voci del menu in alto a sinistra, misurate sulla
-   larghezza ma anche sull'altezza visibile (svh: senza le barre di Safari),
-   con spazio fisso sotto al tasto Chiudi; recapiti sotto, in proporzione. Se
-   non basta, il menu scorre. */
 @media (max-width: 900px) and (orientation: portrait) {
   .menu-list a, .arrival-word { font-size: min(14cqi, 8.5vh); font-size: min(14cqi, 8.5svh); }
   .menu { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding-top: 84px; overflow-y: auto; }
@@ -189,15 +123,9 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
   .menu-contacts dt { margin-bottom: 2px; }
   .menu-contacts dt, .menu-legal { font-size: 12px; }
   .menu-contacts dd { font-size: 17px; }
-  /* Frase della Home: a sinistra della colonna di foto. */
   .home-claim { max-width: 46vw; margin-top: 28px; font-size: 17px; }
-  /* Titolo della Home un po' più staccato dal tasto Menu. */
   .page-home .topbar { margin-bottom: 16px; }
 }
-/* Telefono in orizzontale: la pagina è bassa, quindi voci e recapiti restano
-   affiancati come sul computer, con le voci misurate sull'altezza (quattro
-   righe sotto al tasto Chiudi) e i recapiti più compatti. Se non basta, il
-   menu scorre. */
 @media (max-height: 500px) and (orientation: landscape) {
   .menu { overflow-y: auto; }
   .menu-list a, .arrival-word { font-size: min(11cqi, 19vh); }
@@ -206,6 +134,5 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
   .menu-contacts dt { margin-bottom: 0; }
   .menu-contacts dt, .menu-legal { font-size: 11px; }
   .menu-contacts dd { font-size: 14px; }
-  /* Il titolo occupa quasi tutta l'altezza: niente frase in Home. */
   .home-claim { display: none; }
 }
