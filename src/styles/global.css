@@ -182,7 +182,9 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
   .menu-contacts dt, .menu-legal { font-size: 12px; }
   .menu-contacts dd { font-size: 16px; }
   /* Frase della Home: a sinistra della colonna di foto. */
-  .home-claim { max-width: 46vw; font-size: 14px; }
+  .home-claim { max-width: 46vw; margin-top: 28px; font-size: 17px; }
+  /* Titolo della Home un po' più staccato dal tasto Menu. */
+  .page-home .topbar { margin-bottom: 16px; }
 }
 /* Telefono in orizzontale: la pagina è bassa, quindi voci e recapiti restano
    affiancati come sul computer, con le voci misurate sull'altezza (quattro
