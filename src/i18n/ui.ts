@@ -97,11 +97,11 @@ export const ui = {
     manifesto: {
       title: 'Manifesto',
       points: [
-        'Amiamo il movimento, l’adrenalina, la tranquillità e il silenzio che anticipano la performance, il sogno del record personale, la forza, la mentalità e la grinta necessarie per raggiungere il proprio obiettivo. Qualsiasi esso sia',
-        'Ci nutriamo di tutto ciò che può stimolare la nostra creatività: arte, musica, libri, cinema e design',
-        'Cerchiamo il silenzio, la natura, il tempo passato con il proprio sé',
-        'Coltiviamo la contaminazione tra persone, discipline e arti',
-        'La fotografia è la nostra cura',
+        'Amiamo il movimento, l’adrenalina, la tranquillità e il silenzio che anticipano la performance, il sogno del record personale, la forza, la mentalità e la grinta necessarie per raggiungere il proprio obiettivo. Qualsiasi esso sia.',
+        'Ci nutriamo di tutto ciò che può stimolare la nostra creatività: arte, musica, libri, cinema e design.',
+        'Cerchiamo il silenzio, la natura, il tempo passato con il proprio sé.',
+        'Coltiviamo la contaminazione tra persone, discipline e arti.',
+        'La fotografia è la nostra cura.',
       ],
     },
     contact: {
@@ -186,11 +186,11 @@ export const ui = {
     manifesto: {
       title: 'Manifesto',
       points: [
-        'We love movement, adrenaline, the calm and silence that come before a performance, the dream of a personal best, the strength, the mindset and the grit it takes to reach your goal. Whatever it may be',
-        'We feed on everything that can stimulate our creativity: art, music, books, cinema and design',
-        'We seek silence, nature, time spent with oneself',
-        'We cultivate the cross-pollination of people, disciplines and arts',
-        'Photography is our cure',
+        'We love movement, adrenaline, the calm and silence that come before a performance, the dream of a personal best, the strength, the mindset and the grit it takes to reach your goal. Whatever it may be.',
+        'We feed on everything that can stimulate our creativity: art, music, books, cinema and design.',
+        'We seek silence, nature, time spent with oneself.',
+        'We cultivate the cross-pollination of people, disciplines and arts.',
+        'Photography is our cure.',
       ],
     },
     contact: {
