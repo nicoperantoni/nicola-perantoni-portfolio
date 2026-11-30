@@ -45,7 +45,7 @@ export const ui = {
         manifesto: {
           title: 'Manifesto — Studio Devastante',
           description:
-            'Il movimento, la creatività, il silenzio, la contaminazione tra persone e discipline: il manifesto di Nicola Perantoni, fotografo.',
+            'Realizziamo reportage, editoriali e campagne, in studio o outdoor. Still-life e video. Crediamo fortemente nell’immagine come racconto di una storia.',
         },
         contact: {
           title: 'Contatti — Studio Devastante',
@@ -73,6 +73,10 @@ export const ui = {
     home: {
       stageAria: 'Foto. Scorri con la rotella, trascina, usa le frecce o clicca una foto per portarla al centro.',
       photoAlt: (i: number, n: number) => `Fotografia di Nicola Perantoni, ${i} di ${n}`,
+      claim: [
+        'Realizziamo reportage, editoriali e campagne, in studio o outdoor. Still‑life e video.',
+        'Crediamo fortemente nell’immagine come racconto di una storia, e grazie a essa cerchiamo sempre di alzare l’asticella, come un atleta.',
+      ],
       arrowsAria: 'Scorri le foto',
       prev: 'Foto precedente',
       next: 'Foto successiva',
@@ -89,17 +93,17 @@ export const ui = {
     manifesto: {
       title: 'Manifesto',
       points: [
-        'Amo il movimento, l’adrenalina, la tranquillità e il silenzio che anticipano la performance, il sogno del record personale, la forza, la mentalità e la grinta necessarie per raggiungere il proprio obiettivo. Qualsiasi esso sia',
-        'Mi nutro di tutto ciò che può stimolare la mia creatività: arte, musica, libri, cinema e design',
-        'Cerco il silenzio, la natura, il tempo passato con il proprio sé',
-        'Coltivo la contaminazione tra persone, discipline e arti',
-        'La fotografia è la mia cura',
+        'Amiamo il movimento, l’adrenalina, la tranquillità e il silenzio che anticipano la performance, il sogno del record personale, la forza, la mentalità e la grinta necessarie per raggiungere il proprio obiettivo. Qualsiasi esso sia',
+        'Ci nutriamo di tutto ciò che può stimolare la nostra creatività: arte, musica, libri, cinema e design',
+        'Cerchiamo il silenzio, la natura, il tempo passato con il proprio sé',
+        'Coltiviamo la contaminazione tra persone, discipline e arti',
+        'La fotografia è la nostra cura',
       ],
     },
     contact: {
       title: 'Contatti',
       intro:
-        'Mi piace conoscere nuove persone. Mi piace affrontare nuove sfide. Mi piace anche il caffè: contattami, e prendiamone uno insieme.',
+        'Ci piace conoscere nuove persone. Ci piace affrontare nuove sfide. Ci piace anche il caffè: contattaci, e prendiamone uno insieme.',
     },
   },
   en: {
@@ -127,7 +131,7 @@ export const ui = {
         manifesto: {
           title: 'Manifesto — Studio Devastante',
           description:
-            'Movement, creativity, silence, the cross-pollination of people and disciplines: the manifesto of photographer Nicola Perantoni.',
+            'We shoot reportage, editorials and campaigns, in studio or outdoors. Still-life and video. We firmly believe in images as a way to tell a story.',
         },
         contact: {
           title: 'Contact — Studio Devastante',
@@ -155,6 +159,10 @@ export const ui = {
     home: {
       stageAria: 'Photos. Scroll with the wheel, drag, use the arrows or click a photo to bring it to the centre.',
       photoAlt: (i: number, n: number) => `Photograph by Nicola Perantoni, ${i} of ${n}`,
+      claim: [
+        'We shoot reportage, editorials and campaigns, in studio or outdoors. Still‑life and video.',
+        'We firmly believe in images as a way to tell a story, and through them we always try to raise the bar, like an athlete.',
+      ],
       arrowsAria: 'Browse the photos',
       prev: 'Previous photo',
       next: 'Next photo',
@@ -171,17 +179,17 @@ export const ui = {
     manifesto: {
       title: 'Manifesto',
       points: [
-        'I love movement, adrenaline, the calm and silence that come before a performance, the dream of a personal best, the strength, the mindset and the grit it takes to reach your goal. Whatever it may be',
-        'I feed on everything that can stimulate my creativity: art, music, books, cinema and design',
-        'I seek silence, nature, time spent with oneself',
-        'I cultivate the cross-pollination of people, disciplines and arts',
-        'Photography is my cure',
+        'We love movement, adrenaline, the calm and silence that come before a performance, the dream of a personal best, the strength, the mindset and the grit it takes to reach your goal. Whatever it may be',
+        'We feed on everything that can stimulate our creativity: art, music, books, cinema and design',
+        'We seek silence, nature, time spent with oneself',
+        'We cultivate the cross-pollination of people, disciplines and arts',
+        'Photography is our cure',
       ],
     },
     contact: {
       title: 'Contact',
       intro:
-        "I like meeting new people. I like taking on new challenges. I also like coffee: get in touch, and let's have one together.",
+        "We like meeting new people. We like taking on new challenges. We also like coffee: get in touch, and let's have one together.",
     },
   },
 } as const;

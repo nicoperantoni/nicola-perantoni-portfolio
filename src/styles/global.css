@@ -79,6 +79,10 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
 /* Il titolo entra lettera per lettera (padding compensato: spazio per le
    lettere più alte della riga). */
 .page-home .headline { overflow: hidden; padding-block: 0.06em; margin-block: -0.06em; }
+/* Frase sotto al titolo, allineata a sinistra nello spazio libero sopra le
+   foto; se ci arriva un po' sopra, resta sopra di loro come il titolo. */
+.home-claim { position: relative; z-index: 4; max-width: min(24em, 34vw); margin-top: clamp(16px, 2.4vh, 32px); font-size: clamp(16px, 1.45vw, 26px); font-weight: 500; line-height: 1.22; letter-spacing: -0.01em; text-align: left; text-wrap: pretty; pointer-events: none; }
+.home-claim p + p { margin-top: 0.6em; }
 .hl { display: inline-block; white-space: pre; }
 /* Le foto occupano tutta la pagina e passano sotto al titolo. Sono disegnate
    alla grandezza più grande che raggiungono (restano nitide) e ridimensionate
@@ -119,6 +123,7 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
 .intro-fly { position: fixed; z-index: 11; overflow: hidden; pointer-events: none; }
 /* Durante il loader: titolo, frecce e foto della scala nascosti. */
 .is-intro .headline { visibility: hidden; }
+.is-intro .home-claim { opacity: 0; }
 .is-intro .scale-arrows { opacity: 0; pointer-events: none; }
 .is-intro .scale-item img { clip-path: inset(100% 0% 0% 0%); }
 
@@ -176,6 +181,8 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
   .menu-contacts { gap: 10px; }
   .menu-contacts dt, .menu-legal { font-size: 12px; }
   .menu-contacts dd { font-size: 16px; }
+  /* Frase della Home: a sinistra della colonna di foto. */
+  .home-claim { max-width: 46vw; font-size: 14px; }
 }
 /* Telefono in orizzontale: la pagina è bassa, quindi voci e recapiti restano
    affiancati come sul computer, con le voci misurate sull'altezza (quattro
@@ -188,4 +195,6 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
   .menu-contacts { gap: 6px; }
   .menu-contacts dt, .menu-legal { font-size: 11px; }
   .menu-contacts dd { margin-top: 0; font-size: 14px; }
+  /* Il titolo occupa quasi tutta l'altezza: niente frase in Home. */
+  .home-claim { display: none; }
 }

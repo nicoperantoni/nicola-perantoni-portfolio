@@ -21,6 +21,9 @@ const [word1, word2] = t.site.name.split(' ');
 ---
 
 <BaseLayout lang={lang} page="home" bodyClass="page-home">
+  <!-- Frase sotto al titolo, a sinistra, nello spazio libero sopra le foto. -->
+  <div class="home-claim" slot="head">{h.claim.map((p) => <p>{p}</p>)}</div>
+
   <main class="scale" id="scale" aria-label={h.stageAria}>
     {
       HOME_PHOTOS.map((name, i) => (

@@ -112,6 +112,8 @@ export async function runIntro(scale: Scale, fonts: Promise<unknown>): Promise<v
     // Titolo dall'alto, lettera per lettera.
     .add(() => { headline.style.visibility = 'visible'; }, 0.65)
     .from('.hl', { yPercent: -100, duration: 0.9, ease: 'expo.out', stagger: 0.018 }, 0.65)
+    // La frase sotto al titolo, subito dopo.
+    .fromTo('.home-claim', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 1.0)
     // La foto centrale prende il posto del livello volante.
     .add(() => { gsap.set(scale.imgs[ci], { clipPath: 'inset(0% 0% 0% 0%)' }); fly.style.visibility = 'hidden'; }, 1.1)
     // 5. Le altre foto si scoprono dal basso, dal centro verso i lati.

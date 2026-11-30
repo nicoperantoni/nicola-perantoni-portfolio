@@ -154,6 +154,8 @@ const jsonLd = {
           {isHome ? [...headline].map((c) => <span class="hl" aria-hidden="true">{c === ' ' ? '\u00a0' : c}</span>) : headline}
         </h1>
       </div>
+      <!-- Contenuto in più sotto al titolo (in Home: la frase dello studio). -->
+      <slot name="head" />
     </header>
     <slot />
     <Menu lang={lang} page={page} />
