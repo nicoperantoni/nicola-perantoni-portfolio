@@ -25,14 +25,20 @@ function revealRows(arriving: boolean) {
   if (reduced) return;
   const docTop = (el: HTMLElement) => {
     let y = 0;
-    for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+    for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null)
+      y += n.offsetTop;
     return y;
   };
-  const later = arriving ? points.filter((li) => docTop(li) - window.scrollY > window.innerHeight * 0.9) : points;
+  const later = arriving
+    ? points.filter((li) => docTop(li) - window.scrollY > window.innerHeight * 0.9)
+    : points;
   if (!later.length) return;
 
   gsap.set(later, { '--line': 0 });
-  gsap.set(later.map((li) => [...li.children]), { yPercent: 30, autoAlpha: 0 });
+  gsap.set(
+    later.map((li) => [...li.children]),
+    { yPercent: 30, autoAlpha: 0 },
+  );
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -41,7 +47,11 @@ function revealRows(arriving: boolean) {
         gsap
           .timeline()
           .to(e.target, { '--line': 1, duration: 1, ease: 'expo.inOut' }, 0)
-          .to(e.target.children, { yPercent: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.25);
+          .to(
+            e.target.children,
+            { yPercent: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', stagger: 0.08 },
+            0.25,
+          );
       }),
     { threshold: 0.25 },
   );

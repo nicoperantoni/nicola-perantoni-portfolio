@@ -14,17 +14,17 @@ const t = useTranslations(lang).services;
 <BaseLayout lang={lang} page="services" bodyClass="page-sub">
   <main class="sub-body">
     <ol class="rows svc-list">
-      {
-        t.items.map((s, i) => (
-          <li class="svc">
-            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <p>{s.title}</p>
-              <p class="svc-desc">{s.desc}</p>
-            </div>
-          </li>
-        ))
-      }
+      {t.items.map((s, i) => (
+        <li class="svc">
+          <span class="num" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <div>
+            <p>{s.title}</p>
+            <p class="svc-desc">{s.desc}</p>
+          </div>
+        </li>
+      ))}
     </ol>
   </main>
 </BaseLayout>

@@ -36,7 +36,10 @@ const jsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: 'Verona', addressCountry: 'IT' },
   sameAs: ['https://instagram.com/devastante.studio/'],
   founder: { '@type': 'Person', name: 'Nicola Perantoni', jobTitle: t.seo.jobTitle },
-  makesOffer: t.seo.offers.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  makesOffer: t.seo.offers.map((name) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name },
+  })),
 };
 ---
 
@@ -49,15 +52,22 @@ const jsonLd = {
     <meta name="description" content={seo.description} />
     <meta name="author" content="Nicola Perantoni" />
     <meta name="theme-color" content="#f4f4f4" />
+    <!-- Text and data mining opt-out (EU Directive 2019/790, art. 4), also
+         declared in /.well-known/tdmrep.json. -->
     <meta name="tdm-reservation" content="1" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    {locales.map((l) => <link rel="alternate" hreflang={l} href={abs(pagePath(page, l))} />)}
+    {locales.map((l) => (
+      <link rel="alternate" hreflang={l} href={abs(pagePath(page, l))} />
+    ))}
     <link rel="alternate" hreflang="x-default" href={abs(pagePath(page, 'it'))} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={t.seo.ogLocale} />
-    <meta property="og:locale:alternate" content={useTranslations(otherLocale(lang)).seo.ogLocale} />
+    <meta
+      property="og:locale:alternate"
+      content={useTranslations(otherLocale(lang)).seo.ogLocale}
+    />
     <meta property="og:site_name" content={t.site.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={seo.title} />
@@ -69,7 +79,9 @@ const jsonLd = {
     <meta property="og:image:alt" content={t.seo.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    {page === 'home' && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
+    {page === 'home' && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    )}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -78,22 +90,38 @@ const jsonLd = {
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-text" preload={[{ weight: 400 }, { weight: 500 }]} />
 
+    <!-- Runs before first paint, so the page never flashes its final state
+         before the intro or the menu transition starts. -->
     <script is:inline define:vars={{ isHome }}>
       (function () {
-        var c = document.documentElement.classList;
+        const c = document.documentElement.classList;
         c.add('menu-pending');
         try {
-          var t = JSON.parse(sessionStorage.getItem('sd-transition') || 'null');
+          const t = JSON.parse(sessionStorage.getItem('sd-transition') || 'null');
           sessionStorage.removeItem('sd-transition');
           if (t && Date.now() - t.ts < 15000) {
             c.add('is-arriving');
             window.__sdLabel = String(t.label || '');
             if (typeof t.y === 'number') window.__sdY = t.y;
-            var stop = function (e) { e.preventDefault(); };
-            var KEYS = { ' ': 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ArrowUp: 1, ArrowDown: 1 };
-            var key = function (e) { if (KEYS[e.key]) e.preventDefault(); };
-            var back = function () { if (window.scrollY) window.scrollTo(0, 0); };
-            var opt = { passive: false, capture: true };
+            const stop = function (e) {
+              e.preventDefault();
+            };
+            const KEYS = {
+              ' ': 1,
+              PageUp: 1,
+              PageDown: 1,
+              Home: 1,
+              End: 1,
+              ArrowUp: 1,
+              ArrowDown: 1,
+            };
+            const key = function (e) {
+              if (KEYS[e.key]) e.preventDefault();
+            };
+            const back = function () {
+              if (window.scrollY) window.scrollTo(0, 0);
+            };
+            const opt = { passive: false, capture: true };
             addEventListener('wheel', stop, opt);
             addEventListener('touchmove', stop, opt);
             addEventListener('keydown', key, true);
@@ -107,7 +135,7 @@ const jsonLd = {
           } else if (isHome && !sessionStorage.getItem('sd-intro')) {
             c.add('is-intro');
           }
-        } catch (e) {
+        } catch {
           if (isHome) c.add('is-intro');
         }
       })();
@@ -120,7 +148,7 @@ const jsonLd = {
     </div>
     <script is:inline>
       if (window.__sdLabel) {
-        var w = document.getElementById('arrival-word');
+        const w = document.getElementById('arrival-word');
         w.textContent = window.__sdLabel;
         if (typeof window.__sdY === 'number') w.style.top = window.__sdY + 'px';
       }
@@ -129,7 +157,13 @@ const jsonLd = {
       <TopBar lang={lang} />
       <div class="headline-box">
         <h1 class="headline" id="headline" aria-label={isHome ? headline : undefined}>
-          {isHome ? [...headline].map((c) => <span class="hl" aria-hidden="true">{c === ' ' ? '\u00a0' : c}</span>) : headline}
+          {isHome
+            ? [...headline].map((c) => (
+                <span class="hl" aria-hidden="true">
+                  {c === ' ' ? '\u00a0' : c}
+                </span>
+              ))
+            : headline}
         </h1>
       </div>
       <slot name="head" />

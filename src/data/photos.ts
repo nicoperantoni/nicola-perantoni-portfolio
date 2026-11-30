@@ -1,8 +1,16 @@
 import type { ImageMetadata } from 'astro';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.webp', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.webp', {
+  eager: true,
+});
 const byName = Object.fromEntries(
-  Object.entries(files).map(([path, mod]) => [path.split('/').pop()!.replace(/\.webp$/, ''), mod.default]),
+  Object.entries(files).map(([path, mod]) => [
+    path
+      .split('/')
+      .pop()!
+      .replace(/\.webp$/, ''),
+    mod.default,
+  ]),
 );
 
 export function photo(name: string): ImageMetadata {
@@ -12,8 +20,20 @@ export function photo(name: string): ImageMetadata {
 }
 
 export const HOME_PHOTOS = [
-  'DSC02021', 'PRN08515', 'DSC02316', 'PRN01229', 'DSC02812', 'PRN08173', 'DSC01953',
-  'DSC02613', 'DSC08227', 'veneto-classic-mcnulty-4', 'DSC02547', 'giro-emilia-kate-courtney-3', 'PRN08339', 'PRN09662',
+  'DSC02021',
+  'PRN08515',
+  'DSC02316',
+  'PRN01229',
+  'DSC02812',
+  'PRN08173',
+  'DSC01953',
+  'DSC02613',
+  'DSC08227',
+  'veneto-classic-mcnulty-4',
+  'DSC02547',
+  'giro-emilia-kate-courtney-3',
+  'PRN08339',
+  'PRN09662',
 ];
 
 export const SCALE_WIDTHS = [640, 960, 1280, 1440, 1920];

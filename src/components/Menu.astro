@@ -14,18 +14,20 @@ const t = useTranslations(lang);
 
 <nav class="menu" id="menu" aria-label={t.menu.aria} hidden>
   <ul class="menu-list">
-    {
-      pages.map((p) => (
-        <li>
-          <a href={pagePath(p, lang)} aria-current={p === page ? 'page' : undefined}>
-            {t.menu.items[p]}
-          </a>
-        </li>
-      ))
-    }
+    {pages.map((p) => (
+      <li>
+        <a href={pagePath(p, lang)} aria-current={p === page ? 'page' : undefined}>
+          {t.menu.items[p]}
+        </a>
+      </li>
+    ))}
   </ul>
   <div class="menu-aside">
     <ContactList lang={lang} variant="menu" />
-    <p class="menu-legal">{t.site.copyright}<br />{t.site.vat}</p>
+    <p class="menu-legal">
+      {t.site.copyright}
+      <br />
+      {t.site.vat}
+    </p>
   </div>
 </nav>

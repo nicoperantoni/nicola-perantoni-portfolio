@@ -24,30 +24,28 @@ const groups = [
 ] as const;
 ---
 
-{
-  variant === 'menu' ? (
-    <dl class="menu-contacts">
-      {groups.map(({ label, kinds }) => (
-        <div>
-          <dt>{label}</dt>
-          {kinds.map((kind) => (
-            <dd>
-              <ContactValue kind={kind} lang={lang} />
-            </dd>
-          ))}
-        </div>
-      ))}
-    </dl>
-  ) : (
-    <ul class="rows rows-info">
-      {items.map(({ label, kind }) => (
-        <li>
-          <span class="num">{label}</span>
-          <p>
+{variant === 'menu' ? (
+  <dl class="menu-contacts">
+    {groups.map(({ label, kinds }) => (
+      <div>
+        <dt>{label}</dt>
+        {kinds.map((kind) => (
+          <dd>
             <ContactValue kind={kind} lang={lang} />
-          </p>
-        </li>
-      ))}
-    </ul>
-  )
-}
+          </dd>
+        ))}
+      </div>
+    ))}
+  </dl>
+) : (
+  <ul class="rows rows-info">
+    {items.map(({ label, kind }) => (
+      <li>
+        <span class="num">{label}</span>
+        <p>
+          <ContactValue kind={kind} lang={lang} />
+        </p>
+      </li>
+    ))}
+  </ul>
+)}

@@ -11,6 +11,8 @@ export async function fontsFor(els: Iterable<Element>): Promise<void> {
     const s = getComputedStyle(el);
     specs.add(`${s.fontWeight} 100px ${s.fontFamily}`);
   }
+  // Load each font explicitly: document.fonts.ready alone can resolve before
+  // the browser has even started downloading it.
   await Promise.all([...specs].map((s) => document.fonts.load(s).catch(() => null)));
   await document.fonts.ready;
 }

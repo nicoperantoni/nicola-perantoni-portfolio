@@ -10,7 +10,7 @@ const svg = await readFile(svgPath);
 
 const icoSizes = [16, 32, 48];
 const icoBuffers = await Promise.all(
-  icoSizes.map((size) => sharp(svg, { density: 384 }).resize(size, size).png().toBuffer())
+  icoSizes.map((size) => sharp(svg, { density: 384 }).resize(size, size).png().toBuffer()),
 );
 const icoBuffer = await pngToIco(icoBuffers);
 await writeFile(path.join(root, 'public/favicon.ico'), icoBuffer);

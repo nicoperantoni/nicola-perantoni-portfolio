@@ -8,7 +8,9 @@ Astro · TypeScript · GSAP · Vercel
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # sito statico in dist/
+npm run verify   # formattazione (Prettier), lint (ESLint) e controllo dei tipi
+npm run format   # formatta tutto con Prettier
+npm run build    # controllo dei tipi e sito statico in dist/
 ```
 
 - Testi (italiano e inglese) e percorsi: [`src/i18n/ui.ts`](src/i18n/ui.ts)

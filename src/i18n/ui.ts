@@ -22,7 +22,12 @@ export const ui = {
     seo: {
       ogLocale: 'it_IT',
       jobTitle: 'Fotografo',
-      offers: ['Reportage di gare ed eventi', 'Campagne ed editoriali', 'Fotografia still-life', 'Ritratti'],
+      offers: [
+        'Reportage di gare ed eventi',
+        'Campagne ed editoriali',
+        'Fotografia still-life',
+        'Ritratti',
+      ],
       ogImageAlt: 'Studio Devastante — fotografia di Nicola Perantoni, Verona',
       pages: {
         home: {
@@ -67,7 +72,8 @@ export const ui = {
       portfolioPdf: '/portfolio-it.pdf',
     },
     home: {
-      stageAria: 'Foto. Scorri con la rotella, trascina, usa le frecce o clicca una foto per portarla al centro.',
+      stageAria:
+        'Foto. Scorri con la rotella, trascina, usa le frecce o clicca una foto per portarla al centro.',
       photoAlt: (i: number, n: number) => `Fotografia di Nicola Perantoni, ${i} di ${n}`,
       claim: [
         'Realizziamo reportage, editoriali e campagne, in studio o outdoor. Still‑life e video.',
@@ -81,8 +87,14 @@ export const ui = {
       title: 'Servizi',
       items: [
         { title: 'Reportage di gare ed eventi', desc: 'Dalla partenza al traguardo.' },
-        { title: 'Campagne ed editoriali', desc: 'Shooting per brand e magazine, in studio oppure on site.' },
-        { title: 'Fotografia still-life', desc: 'Prodotti, materiali, texture e componenti tecnici.' },
+        {
+          title: 'Campagne ed editoriali',
+          desc: 'Shooting per brand e magazine, in studio oppure on site.',
+        },
+        {
+          title: 'Fotografia still-life',
+          desc: 'Prodotti, materiali, texture e componenti tecnici.',
+        },
         { title: 'Ritratti', desc: 'Dinamici, primi piani e contestualizzati.' },
       ],
     },
@@ -111,7 +123,12 @@ export const ui = {
     seo: {
       ogLocale: 'en_US',
       jobTitle: 'Photographer',
-      offers: ['Race and event coverage', 'Campaigns and editorials', 'Still-life photography', 'Portraits'],
+      offers: [
+        'Race and event coverage',
+        'Campaigns and editorials',
+        'Still-life photography',
+        'Portraits',
+      ],
       ogImageAlt: 'Studio Devastante — photography by Nicola Perantoni, Verona',
       pages: {
         home: {
@@ -156,7 +173,8 @@ export const ui = {
       portfolioPdf: '/portfolio-en.pdf',
     },
     home: {
-      stageAria: 'Photos. Scroll with the wheel, drag, use the arrows or click a photo to bring it to the centre.',
+      stageAria:
+        'Photos. Scroll with the wheel, drag, use the arrows or click a photo to bring it to the centre.',
       photoAlt: (i: number, n: number) => `Photograph by Nicola Perantoni, ${i} of ${n}`,
       claim: [
         'We shoot reportage, editorials and campaigns, in studio or outdoors. Still‑life and video.',
@@ -170,8 +188,14 @@ export const ui = {
       title: 'Services',
       items: [
         { title: 'Race and event coverage', desc: 'From start to finish.' },
-        { title: 'Campaigns and editorials', desc: 'Shoots for brands and magazines, in studio or on site.' },
-        { title: 'Still-life photography', desc: 'Products, materials, textures and technical components.' },
+        {
+          title: 'Campaigns and editorials',
+          desc: 'Shoots for brands and magazines, in studio or on site.',
+        },
+        {
+          title: 'Still-life photography',
+          desc: 'Products, materials, textures and technical components.',
+        },
         { title: 'Portraits', desc: 'Dynamic, close-up and in context.' },
       ],
     },

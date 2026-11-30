@@ -1,7 +1,10 @@
 import { next } from '@vercel/functions/middleware';
+// The explicit .js extension is required: Vercel compiles middleware with
+// Node module resolution (nodenext). It still resolves to ui.ts.
 import { routes, type Locale } from './src/i18n/ui.js';
 
 export const config = {
+  // The "edge" runtime is deprecated on Vercel.
   runtime: 'nodejs',
   matcher: ['/', '/((?!_astro|_vercel)[^.]*)'],
 };
@@ -12,7 +15,8 @@ for (const r of Object.values(routes)) {
   pairs.set(r.en, { lang: 'en', twin: r.it });
 }
 
-const BOT = /bot|crawl|spider|slurp|facebookexternalhit|facebot|linkedin|whatsapp|telegram|discord|preview|lighthouse|headless/i;
+const BOT =
+  /bot|crawl|spider|slurp|facebookexternalhit|facebot|linkedin|whatsapp|telegram|discord|preview|lighthouse|headless/i;
 
 export function preferredLocale(header: string | null): Locale | null {
   if (!header) return null;
@@ -34,7 +38,10 @@ export default function middleware(request: Request): Response {
   const path = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
   const page = pairs.get(path);
   if (!page) return next();
-  if (BOT.test(request.headers.get('user-agent') ?? '')) return next({ headers: { Vary: 'Accept-Language' } });
+  if (BOT.test(request.headers.get('user-agent') ?? ''))
+    // No Accept-Language (search engines, social previews): no redirect, so
+    // crawlers keep seeing both versions, linked by hreflang.
+    return next({ headers: { Vary: 'Accept-Language' } });
 
   const wanted = preferredLocale(request.headers.get('accept-language'));
   if (!wanted || wanted === page.lang) return next({ headers: { Vary: 'Accept-Language' } });
@@ -42,6 +49,10 @@ export default function middleware(request: Request): Response {
   const target = new URL(page.twin + url.search, url);
   return new Response(null, {
     status: 307,
-    headers: { Location: target.href, Vary: 'Accept-Language', 'Cache-Control': 'private, no-store' },
+    headers: {
+      Location: target.href,
+      Vary: 'Accept-Language',
+      'Cache-Control': 'private, no-store',
+    },
   });
 }

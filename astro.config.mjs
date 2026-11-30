@@ -8,11 +8,15 @@ export default defineConfig({
   site: SITE,
   fonts: [
     {
+      // Served locally: the Google Fonts build of Space Grotesk lacks the
+      // stylistic alternates (salt) used in the headlines.
       provider: fontProviders.local(),
       name: 'Space Grotesk',
       cssVariable: '--font-display',
       options: {
-        variants: [{ src: ['./src/assets/fonts/SpaceGrotesk-SemiBold.woff2'], weight: 600, style: 'normal' }],
+        variants: [
+          { src: ['./src/assets/fonts/SpaceGrotesk-SemiBold.woff2'], weight: 600, style: 'normal' },
+        ],
       },
       fallbacks: ['Helvetica', 'Arial', 'sans-serif'],
     },
@@ -36,6 +40,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       lastmod: new Date(),
+      // Alternates are added by hand: translated paths (/servizi/ ↔
+      // /en/services/) do not follow the scheme the i18n option assumes.
       serialize(item) {
         const path = new URL(item.url).pathname;
         const page = Object.values(routes).find((r) => r.it === path || r.en === path);

@@ -9,23 +9,20 @@ interface Props {
 
 const { kind, lang } = Astro.props;
 const t = useTranslations(lang).contacts;
+// U+FE0E renders the arrow as text; without it iPhone shows an emoji.
 const ARROW = '↗\uFE0E';
 ---
 
 {kind === 'email' && <a class="u" href="#" data-email rel="nofollow" />}
 {kind === 'wa' && <a class="u" href="#" data-wa target="_blank" rel="noopener nofollow" />}
-{
-  kind === 'ig' && (
-    <a class="u" href="https://instagram.com/devastante.studio/" target="_blank" rel="noopener">
-      @devastante.studio {ARROW}
-    </a>
-  )
-}
+{kind === 'ig' && (
+  <a class="u" href="https://instagram.com/devastante.studio/" target="_blank" rel="noopener">
+    @devastante.studio {ARROW}
+  </a>
+)}
 {kind === 'loc' && t.locationValue}
-{
-  kind === 'pdf' && (
-    <a class="u" href={t.portfolioPdf} download>
-      {t.portfolioLink} ↓
-    </a>
-  )
-}
+{kind === 'pdf' && (
+  <a class="u" href={t.portfolioPdf} download>
+    {t.portfolioLink} ↓
+  </a>
+)}

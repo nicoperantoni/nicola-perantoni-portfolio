@@ -8,7 +8,17 @@ export function showMenuButton() {
   const btn = document.getElementById('menu-btn')!;
   html.classList.remove('menu-pending');
   if (reduced) return;
-  gsap.fromTo(btn, { yPercent: -160, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity,visibility' });
+  gsap.fromTo(
+    btn,
+    { yPercent: -160, autoAlpha: 0 },
+    {
+      yPercent: 0,
+      autoAlpha: 1,
+      duration: 0.9,
+      ease: 'expo.out',
+      clearProps: 'transform,opacity,visibility',
+    },
+  );
 }
 
 export function initMenu() {
@@ -29,7 +39,11 @@ export function initMenu() {
     const r = btn.getBoundingClientRect();
     html.style.setProperty('--scrollbar', `${window.innerWidth - html.clientWidth}px`);
     topbar.style.height = `${topbar.offsetHeight}px`;
-    Object.assign(btn.style, { position: 'fixed', top: `${r.top + window.scrollY}px`, left: `${r.left + window.scrollX}px` });
+    Object.assign(btn.style, {
+      position: 'fixed',
+      top: `${r.top + window.scrollY}px`,
+      left: `${r.left + window.scrollX}px`,
+    });
     html.classList.add('scroll-locked');
   };
   const unlockPage = () => {
@@ -55,17 +69,36 @@ export function initMenu() {
         .timeline()
         .to(lineA, { y: 5, rotate: 45, duration: 0.35 * d, ease: 'power3.inOut' }, 0)
         .to(lineB, { y: -5, rotate: -45, duration: 0.35 * d, ease: 'power3.inOut' }, 0)
-        .fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.7 * d, ease: 'expo.inOut' }, 0)
-        .fromTo(items, { yPercent: 105 }, { yPercent: 0, duration: 0.8 * d, ease: 'expo.out', stagger: 0.06 * d }, 0.35 * d)
+        .fromTo(
+          menu,
+          { clipPath: 'inset(0 0 100% 0)' },
+          { clipPath: 'inset(0 0 0% 0)', duration: 0.7 * d, ease: 'expo.inOut' },
+          0,
+        )
+        .fromTo(
+          items,
+          { yPercent: 105 },
+          { yPercent: 0, duration: 0.8 * d, ease: 'expo.out', stagger: 0.06 * d },
+          0.35 * d,
+        )
         .fromTo(aside, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 * d }, 0.6 * d);
       items[0]?.focus({ preventScroll: true });
     } else {
       tl = gsap
-        .timeline({ onComplete: () => { menu.hidden = true; unlockPage(); } })
+        .timeline({
+          onComplete: () => {
+            menu.hidden = true;
+            unlockPage();
+          },
+        })
         .to([lineA, lineB], { y: 0, rotate: 0, duration: 0.35 * d, ease: 'power3.inOut' }, 0)
         .to(items, { yPercent: -105, duration: 0.45 * d, ease: 'expo.in', stagger: 0.03 * d }, 0)
         .to(aside, { autoAlpha: 0, duration: 0.25 * d }, 0)
-        .to(menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.6 * d, ease: 'expo.inOut' }, 0.2 * d);
+        .to(
+          menu,
+          { clipPath: 'inset(0 0 100% 0)', duration: 0.6 * d, ease: 'expo.inOut' },
+          0.2 * d,
+        );
       btn.focus({ preventScroll: true });
     }
   };
@@ -76,24 +109,47 @@ export function initMenu() {
     const box = link.getBoundingClientRect();
     const y = box.top + box.height / 2;
     try {
-      sessionStorage.setItem(TRANSITION_KEY, JSON.stringify({ label: link.textContent?.trim() ?? '', y, ts: Date.now() }));
+      sessionStorage.setItem(
+        TRANSITION_KEY,
+        JSON.stringify({ label: link.textContent?.trim() ?? '', y, ts: Date.now() }),
+      );
     } catch {}
-    const go = () => { window.location.href = link.href; };
-    if (reduced) { go(); return; }
+    const go = () => {
+      window.location.href = link.href;
+    };
+    if (reduced) {
+      go();
+      return;
+    }
 
     const range = document.createRange();
     range.selectNodeContents(link);
     const word = range.getBoundingClientRect();
     const dx = window.innerWidth / 2 - (word.left + word.width / 2);
-    rows.forEach((li) => { li.style.overflow = 'visible'; });
+    rows.forEach((li) => {
+      li.style.overflow = 'visible';
+    });
     const others = items.filter((a) => a !== link);
 
     gsap
       .timeline({ onComplete: go })
       .to(btn, { autoAlpha: 0, duration: 0.25, ease: 'power2.out' }, 0)
-      .to(others, { x: () => -window.innerWidth, duration: 0.48, ease: 'power3.in', stagger: 0.035 }, 0)
+      .to(
+        others,
+        { x: () => -window.innerWidth, duration: 0.48, ease: 'power3.in', stagger: 0.035 },
+        0,
+      )
       .to(aside, { x: () => window.innerWidth, duration: 0.48, ease: 'power3.in' }, 0)
-      .to(link, { x: dx, color: getComputedStyle(document.body).color, duration: 0.46, ease: 'power3.inOut' }, 0);
+      .to(
+        link,
+        {
+          x: dx,
+          color: getComputedStyle(document.body).color,
+          duration: 0.46,
+          ease: 'power3.inOut',
+        },
+        0,
+      );
   };
 
   let prefetched = false;
@@ -110,24 +166,32 @@ export function initMenu() {
   };
 
   btn.addEventListener('click', () => setOpen(!open));
-  items.forEach((a) => a.addEventListener('click', (ev) => {
-    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
-    ev.preventDefault();
-    if (leaving) return;
-    if (a.getAttribute('aria-current') === 'page') { setOpen(false); return; }
-    leave(a);
-  }));
+  items.forEach((a) =>
+    a.addEventListener('click', (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      ev.preventDefault();
+      if (leaving) return;
+      if (a.getAttribute('aria-current') === 'page') {
+        setOpen(false);
+        return;
+      }
+      leave(a);
+    }),
+  );
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && open) setOpen(false);
   });
 
+  // Back/forward cache can restore the page mid-exit: reset the menu.
   window.addEventListener('pageshow', (ev) => {
     if (!ev.persisted || !leaving) return;
     leaving = false;
     open = false;
     tl?.kill();
     gsap.set([...items, aside, btn, lineA, lineB], { clearProps: 'all' });
-    rows.forEach((li) => { li.style.overflow = ''; });
+    rows.forEach((li) => {
+      li.style.overflow = '';
+    });
     menu.hidden = true;
     btn.setAttribute('aria-expanded', 'false');
     label.textContent = btn.dataset.open ?? '';

@@ -17,47 +17,63 @@ const [word1, word2] = t.site.name.split(' ');
 ---
 
 <BaseLayout lang={lang} page="home" bodyClass="page-home">
-  <div class="home-claim" slot="head">{h.claim.map((p) => <p>{p}</p>)}</div>
+  <div class="home-claim" slot="head">
+    {h.claim.map((p) => (
+      <p>{p}</p>
+    ))}
+  </div>
 
   <main class="scale" id="scale" aria-label={h.stageAria}>
-    {
-      HOME_PHOTOS.map((name, i) => (
-        <figure class="scale-item">
-          <Picture
-            src={photo(name)}
-            alt={h.photoAlt(i + 1, n)}
-            widths={SCALE_WIDTHS}
-            sizes={SCALE_SIZES}
-            quality={SCALE_QUALITY}
-            formats={['avif']}
-            fallbackFormat="webp"
-            loading="eager"
-            decoding="async"
-            draggable="false"
-          />
-        </figure>
-      ))
-    }
+    {HOME_PHOTOS.map((name, i) => (
+      <figure class="scale-item">
+        <Picture
+          src={photo(name)}
+          alt={h.photoAlt(i + 1, n)}
+          widths={SCALE_WIDTHS}
+          sizes={SCALE_SIZES}
+          quality={SCALE_QUALITY}
+          formats={['avif']}
+          fallbackFormat="webp"
+          loading="eager"
+          decoding="async"
+          draggable="false"
+        />
+      </figure>
+    ))}
   </main>
 
   <nav class="scale-arrows" aria-label={h.arrowsAria}>
     <button class="scale-arrow" id="scale-prev" type="button" aria-label={h.prev}>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M10 3 5 8l5 5" />
+      </svg>
     </button>
     <button class="scale-arrow" id="scale-next" type="button" aria-label={h.next}>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m6 3 5 5-5 5" />
+      </svg>
     </button>
   </nav>
 
   <div class="intro" id="intro" aria-hidden="true" slot="after">
     <div class="intro-title">
-      <div class="intro-word" id="intro-start">{[...word1].map((c) => <span class="intro-letter">{c}</span>)}</div>
+      <div class="intro-word" id="intro-start">
+        {[...word1].map((c) => (
+          <span class="intro-letter">{c}</span>
+        ))}
+      </div>
       <div class="intro-box" id="intro-box">
         <div class="intro-box-inner">
-          <div class="intro-grow" id="intro-grow"><div class="intro-wrap" id="intro-wrap"></div></div>
+          <div class="intro-grow" id="intro-grow">
+            <div class="intro-wrap" id="intro-wrap"></div>
+          </div>
         </div>
       </div>
-      <div class="intro-word" id="intro-end">{[...word2].map((c) => <span class="intro-letter">{c}</span>)}</div>
+      <div class="intro-word" id="intro-end">
+        {[...word2].map((c) => (
+          <span class="intro-letter">{c}</span>
+        ))}
+      </div>
     </div>
   </div>
 </BaseLayout>
@@ -75,12 +91,17 @@ const [word1, word2] = t.site.name.split(' ');
   initMenu();
   fillContacts();
 
-  const place = () => { scale.measure(); scale.render(); };
+  const place = () => {
+    scale.measure();
+    scale.render();
+  };
   place();
-  const fonts = fontsFor([headline, document.querySelector('.intro-letter') ?? headline]).then(() => {
-    fitWidth(headline);
-    place();
-  });
+  const fonts = fontsFor([headline, document.querySelector('.intro-letter') ?? headline]).then(
+    () => {
+      fitWidth(headline);
+      place();
+    },
+  );
 
   const entered = isIntro()
     ? runIntro(scale, fonts)

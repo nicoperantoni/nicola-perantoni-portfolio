@@ -5,9 +5,13 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "prettier --check . && eslint . && astro check",
     "og-image": "node scripts/generate-og-image.mjs",
     "icons": "node scripts/generate-icons.mjs"
   },
@@ -20,9 +24,16 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.14.0",
     "png-to-ico": "^3.0.2",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.3",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.74.0"
   },
   "allowScripts": {
     "sharp@0.34.5": true,
