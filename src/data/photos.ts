@@ -18,7 +18,7 @@ export function photo(name: string): ImageMetadata {
 // convertite dagli originali (sRGB, senza metadati).
 export const HOME_PHOTOS = [
   'DSC02021', 'PRN08515', 'DSC02316', 'PRN01229', 'DSC02812', 'PRN08173', 'DSC01953',
-  'DSC02613', 'veneto-classic-mcnulty-4', 'DSC02547', 'giro-emilia-kate-courtney-3', 'PRN08339', 'PRN09662',
+  'DSC02613', 'DSC08227', 'veneto-classic-mcnulty-4', 'DSC02547', 'giro-emilia-kate-courtney-3', 'PRN08339', 'PRN09662',
 ];
 
 // Larghezze generate e larghezza a schermo delle foto della scala: la più
