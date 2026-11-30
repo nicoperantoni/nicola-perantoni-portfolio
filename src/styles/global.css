@@ -50,12 +50,17 @@ p { margin: 0; }
 /* ---------- menu a tutto schermo ---------- */
 /* Voci grandi in basso a sinistra; in basso a destra recapiti su una colonna
    e, sotto, copyright e P.IVA su due righe. */
-.menu { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: var(--pad) var(--pad) var(--pad-v); background: var(--bg); container-type: inline-size; }
+/* Griglia a due colonne con una sola riga, alta quanto le voci e appoggiata
+   in fondo: la colonna dei recapiti si allunga fino all'altezza di "Home" e
+   distribuisce i gruppi in quello spazio. */
+.menu { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: end; align-items: stretch; gap: 24px; padding: var(--pad) var(--pad) var(--pad-v); background: var(--bg); container-type: inline-size; }
 .menu[hidden] { display: none; }
-.menu-aside { display: flex; flex-direction: column; gap: clamp(20px, 3vh, 32px); }
-.menu-contacts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; }
-.menu-contacts dt { color: var(--mute); font-size: clamp(13px, 1vw, 15px); }
-.menu-contacts dd { margin: 2px 0 0; font-size: clamp(17px, 1.4vw, 22px); font-weight: 500; letter-spacing: -0.01em; }
+.menu .menu-list { align-self: end; }
+.menu-aside { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(20px, 3vh, 32px); min-width: min(26vw, 380px); margin-right: clamp(24px, 9vw, 180px); }
+/* Gruppi: etichetta piccola in grigio, valori grandi sotto. */
+.menu-contacts { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: clamp(16px, 3vh, 40px); margin: 0; }
+.menu-contacts dt { margin-bottom: 6px; color: var(--mute); font-size: clamp(13px, 1vw, 15px); }
+.menu-contacts dd { margin: 0; font-size: clamp(20px, 1.9vw, 32px); font-weight: 500; line-height: 1.18; letter-spacing: -0.015em; }
 .menu-legal { margin: 0; color: var(--mute); font-size: clamp(13px, 1vw, 15px); line-height: 1.34; white-space: nowrap; }
 .menu-list { margin: 0; padding: 0; list-style: none; }
 .menu-list li { overflow: clip; overflow-clip-margin: 0.04em; }
@@ -175,12 +180,15 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
    non basta, il menu scorre. */
 @media (max-width: 900px) and (orientation: portrait) {
   .menu-list a, .arrival-word { font-size: min(14cqi, 8.5vh); font-size: min(14cqi, 8.5svh); }
-  .menu { flex-direction: column; align-items: flex-start; justify-content: flex-start; padding-top: 84px; overflow-y: auto; }
+  .menu { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding-top: 84px; overflow-y: auto; }
+  .menu .menu-list { align-self: auto; }
   .menu-list { margin-top: auto; }
   .menu-aside { margin-top: clamp(28px, 6svh, 48px); gap: 18px; }
-  .menu-contacts { gap: 10px; }
+  .menu-aside { min-width: 0; margin-right: 0; }
+  .menu-contacts { gap: 14px; }
+  .menu-contacts dt { margin-bottom: 2px; }
   .menu-contacts dt, .menu-legal { font-size: 12px; }
-  .menu-contacts dd { font-size: 16px; }
+  .menu-contacts dd { font-size: 17px; }
   /* Frase della Home: a sinistra della colonna di foto. */
   .home-claim { max-width: 46vw; margin-top: 28px; font-size: 17px; }
   /* Titolo della Home un po' più staccato dal tasto Menu. */
@@ -193,10 +201,11 @@ html.scroll-locked .menu { overscroll-behavior: contain; }
 @media (max-height: 500px) and (orientation: landscape) {
   .menu { overflow-y: auto; }
   .menu-list a, .arrival-word { font-size: min(11cqi, 19vh); }
-  .menu-aside { gap: 12px; }
+  .menu-aside { gap: 12px; margin-right: 40px; }
   .menu-contacts { gap: 6px; }
+  .menu-contacts dt { margin-bottom: 0; }
   .menu-contacts dt, .menu-legal { font-size: 11px; }
-  .menu-contacts dd { margin-top: 0; font-size: 14px; }
+  .menu-contacts dd { font-size: 14px; }
   /* Il titolo occupa quasi tutta l'altezza: niente frase in Home. */
   .home-claim { display: none; }
 }

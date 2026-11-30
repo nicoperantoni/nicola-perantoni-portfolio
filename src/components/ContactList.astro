@@ -1,7 +1,7 @@
 ---
-// Recapiti (email, WhatsApp, Instagram, sede). variant "menu": lista
-// compatta nel menu, con in più il Portfolio (PDF); "rows": righe grandi
-// nella pagina Contatti.
+// Recapiti (email, WhatsApp, Instagram, sede). variant "menu": nel menu, a
+// gruppi (Dove, Contatti, Seguici su, Portfolio), con etichetta piccola e
+// valori grandi; "rows": righe grandi nella pagina Contatti.
 import ContactValue from './ContactValue.astro';
 import { useTranslations } from '../i18n/utils';
 import type { Locale } from '../i18n/ui';
@@ -19,18 +19,25 @@ const items = [
   { label: t.instagram, kind: 'ig' },
   { label: t.location, kind: 'loc' },
 ] as const;
-const menuItems = [...items, { label: t.portfolio, kind: 'pdf' } as const];
+const groups = [
+  { label: t.groupWhere, kinds: ['loc'] },
+  { label: t.groupContact, kinds: ['email', 'wa'] },
+  { label: t.groupFollow, kinds: ['ig'] },
+  { label: t.portfolio, kinds: ['pdf'] },
+] as const;
 ---
 
 {
   variant === 'menu' ? (
     <dl class="menu-contacts">
-      {menuItems.map(({ label, kind }) => (
+      {groups.map(({ label, kinds }) => (
         <div>
           <dt>{label}</dt>
-          <dd>
-            <ContactValue kind={kind} lang={lang} />
-          </dd>
+          {kinds.map((kind) => (
+            <dd>
+              <ContactValue kind={kind} lang={lang} />
+            </dd>
+          ))}
         </div>
       ))}
     </dl>
