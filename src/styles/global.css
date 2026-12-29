@@ -223,6 +223,8 @@ html.is-intro #iubenda-cs-banner {
   font-size: 13px !important;
   font-weight: 400 !important;
   line-height: 1.36 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-counter {
   display: none !important;
@@ -258,23 +260,67 @@ html.is-intro #iubenda-cs-banner {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-/* On short screens iubenda pins the box to the viewport with inline styles
-   that can't be overridden. A transform on the banner makes it the reference
-   for that pinning instead, so the box stays inside it. */
+/* iubenda puts its badge before or after the box depending on the position
+   chosen in its dashboard. */
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-container {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge-outer {
+  order: 1 !important;
+  display: block !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge {
+  margin: 6px 0 0 !important;
+}
+/* On short screens iubenda pins the box to the top with inline styles that
+   can't be overridden, 66px short of the bottom. A transform on the banner
+   makes it the reference for that pinning, so the box can sit at its end;
+   the banner then spans the page and must let clicks through. */
 #iubenda-cs-banner#iubenda-cs-banner.iubenda-cs-fix-height {
-  width: min(560px, 100%) !important;
   height: 100svh !important;
   padding: 0 !important;
   overflow: visible !important;
   transform: translateZ(0) !important;
+  pointer-events: none !important;
 }
 #iubenda-cs-banner#iubenda-cs-banner.iubenda-cs-fix-height .iubenda-cs-container {
   inset: 0 auto auto 0 !important;
-  padding: var(--pad) var(--pad) 0 !important;
+  justify-content: flex-end !important;
+  padding: 0 var(--pad) !important;
+  transform: translateY(18px) !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner.iubenda-cs-fix-height .iubenda-cs-container > * {
+  pointer-events: auto !important;
 }
 #iubenda-cs-banner#iubenda-cs-banner.iubenda-cs-fix-height .iubenda-cs-content {
   max-height: 100% !important;
   overflow-y: auto !important;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #iubenda-cs-banner#iubenda-cs-banner {
+    right: 0 !important;
+    width: min(860px, 100%) !important;
+    margin: 0 auto !important;
+  }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-rationale {
+    display: grid !important;
+    grid-template-columns: 1fr 216px !important;
+    align-items: center !important;
+    gap: 18px !important;
+    padding: 12px 14px !important;
+  }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-banner-content {
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  #iubenda-cs-banner#iubenda-cs-banner #iubenda-cs-paragraph {
+    margin: 0 !important;
+  }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group .iubenda-cs-customize-btn {
+    font-size: 12px !important;
+  }
 }
 /* iubenda appends its own footer and floating button to every page, across
    the Home photos. The menu carries the same links instead. */
