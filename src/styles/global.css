@@ -176,6 +176,106 @@ p {
   text-underline-offset: 2px;
   cursor: pointer;
 }
+/* Consent banner. iubenda's rules are id-based and !important; repeating
+   the id is what lets ours win. Accept and Reject must stay equally prominent: Italian
+   guidelines forbid nudging visitors towards accepting. */
+html.is-intro #iubenda-cs-banner {
+  visibility: hidden !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner {
+  inset: auto auto 0 0 !important;
+  width: min(440px, 100%) !important;
+  height: auto !important;
+  margin: 0 !important;
+  /* The bottom leaves room for iubenda's badge, which hangs below the box. */
+  padding: var(--pad) var(--pad) 48px !important;
+  max-height: 100svh !important;
+  overflow-y: auto !important;
+  transform: none !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-container,
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group {
+  position: static !important;
+  transform: none !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-container {
+  width: 100% !important;
+  margin: 0 !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-content {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: var(--ink) !important;
+  box-shadow: none !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-rationale {
+  margin: 0 !important;
+  padding: 18px !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner,
+#iubenda-cs-banner#iubenda-cs-banner * {
+  font-family: var(--font-text) !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-banner-content {
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.36 !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-counter {
+  display: none !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group > div {
+  display: contents !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group button {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 11px 8px !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group .iubenda-cs-customize-btn {
+  grid-column: 1 / -1;
+  order: 1;
+  padding: 6px 0 0 !important;
+  background: none !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* On short screens iubenda pins the box to the viewport with inline styles
+   that can't be overridden. A transform on the banner makes it the reference
+   for that pinning instead, so the box stays inside it. */
+#iubenda-cs-banner#iubenda-cs-banner.iubenda-cs-fix-height {
+  width: min(560px, 100%) !important;
+  height: 100svh !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  transform: translateZ(0) !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner.iubenda-cs-fix-height .iubenda-cs-container {
+  inset: 0 auto auto 0 !important;
+  padding: var(--pad) var(--pad) 0 !important;
+}
+#iubenda-cs-banner#iubenda-cs-banner.iubenda-cs-fix-height .iubenda-cs-content {
+  max-height: 100% !important;
+  overflow-y: auto !important;
+}
 /* iubenda appends its own footer and floating button to every page, across
    the Home photos. The menu carries the same links instead. */
 #iub-legal-footer,
