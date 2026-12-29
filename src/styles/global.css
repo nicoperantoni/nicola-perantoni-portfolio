@@ -164,6 +164,25 @@ p {
   line-height: 1.34;
   white-space: nowrap;
 }
+/* iubenda finds this button by its class and opens the consent settings. */
+.menu-consent {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+/* iubenda appends its own footer and floating button to every page, across
+   the Home photos. The menu carries the same links instead. */
+#iub-legal-footer,
+.iub__us-widget,
+html body button.iubenda-tp-btn.iubenda-cs-preferences-link[data-tp-float] {
+  display: none !important;
+}
 .menu-list {
   margin: 0;
   padding: 0;

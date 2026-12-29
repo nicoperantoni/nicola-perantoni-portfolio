@@ -10,6 +10,7 @@ interface Props {
 
 const { lang, page } = Astro.props;
 const t = useTranslations(lang);
+const POLICY = 'https://www.iubenda.com/privacy-policy/15696709';
 ---
 
 <nav class="menu" id="menu" aria-label={t.menu.aria} hidden>
@@ -28,6 +29,18 @@ const t = useTranslations(lang);
       {t.site.copyright}
       <br />
       {t.site.vat}
+      <br />
+      <a class="u" href={POLICY} target="_blank" rel="noopener">
+        {t.site.privacy}
+      </a>
+      ,{' '}
+      <a class="u" href={`${POLICY}/cookie-policy`} target="_blank" rel="noopener">
+        {t.site.cookies}
+      </a>
+      ,{' '}
+      <button class="menu-consent iubenda-cs-preferences-link" type="button">
+        {t.site.consent}
+      </button>
     </p>
   </div>
 </nav>

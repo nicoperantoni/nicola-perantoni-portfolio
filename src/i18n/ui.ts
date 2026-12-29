@@ -18,6 +18,9 @@ export const ui = {
       name: 'Studio Devastante',
       copyright: '© 2026 Studio Devastante di Nicola Perantoni',
       vat: 'P.IVA 04623590231',
+      privacy: 'Privacy',
+      cookies: 'Cookie',
+      consent: 'Preferenze',
     },
     seo: {
       ogLocale: 'it_IT',
@@ -119,6 +122,9 @@ export const ui = {
       name: 'Studio Devastante',
       copyright: '© 2026 Studio Devastante by Nicola Perantoni',
       vat: 'VAT IT04623590231',
+      privacy: 'Privacy',
+      cookies: 'Cookies',
+      consent: 'Preferences',
     },
     seo: {
       ogLocale: 'en_US',

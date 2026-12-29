@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
-import Analytics from '@vercel/analytics/astro';
 import { Font } from 'astro:assets';
 import TopBar from '../components/TopBar.astro';
 import Menu from '../components/Menu.astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import { useTranslations, pagePath, otherLocale } from '../i18n/utils';
 import { locales, type Locale, type Page } from '../i18n/ui';
 
@@ -47,6 +47,14 @@ const jsonLd = {
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <!-- Consent banner. Before every other script, as iubenda requires, so it
+         can hold back trackers. -->
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        src="https://embeds.iubenda.com/widgets/2a366b1f-9da0-4057-8503-9e839bba6133.js"
+      />
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
@@ -171,6 +179,6 @@ const jsonLd = {
     <slot />
     <Menu lang={lang} page={page} />
     <slot name="after" />
-    <Analytics />
+    {import.meta.env.PROD && <GoogleAnalytics />}
   </body>
 </html>

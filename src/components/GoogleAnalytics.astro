@@ -1,0 +1,32 @@
+---
+const ID = 'G-G9X8SLLP2V';
+---
+
+{/* Google Analytics needs prior consent, so the browser must not load it on
+    its own: iubenda turns this inert tag into a real one once the visitor
+    accepts purpose 4 (measurement). Without iubenda it never loads. */}
+<script
+  is:inline
+  type="text/plain"
+  class="_iub_cs_activate"
+  data-iub-purposes="4"
+  data-suppressedsrc={`https://www.googletagmanager.com/gtag/js?id=${ID}`}
+  async
+></script>
+<script is:inline define:vars={{ ID }}>
+  window.dataLayer = window.dataLayer || [];
+  // Google's library only accepts the arguments object, not an array.
+  window.gtag = function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('js', new Date());
+  window.gtag('config', ID, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
+</script>
+<script>
+  import { trackContacts } from '../lib/analytics';
+  trackContacts();
+</script>
